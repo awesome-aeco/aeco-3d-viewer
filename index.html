@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AECO 3D Viewer: GLB, SPZ and PLY</title>
+
+    <!-- Import map for Three.js and GaussianSplats3D -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.157.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.157.0/examples/jsm/",
+                "@mkkellogg/gaussian-splats-3d": "https://unpkg.com/@mkkellogg/gaussian-splats-3d/build/gaussian-splats-3d.module.js"
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <label for="model-select"><strong>Select a Model:</strong></label>
+        <select id="model-select"></select>
+        <label class="file-btn">Open file
+            <input type="file" id="file-input" accept=".glb,.ply,.spz" hidden>
+        </label>
+        <div style="margin-right: auto; font-size: 14px; color: #555;">
+            Supported formats: <strong>GLB</strong>, <strong>SPZ</strong>, <strong>PLY</strong></div>
+        <div style="margin-left: auto; font-size: 14px; color: #555;">
+            <a href="https://github.com/awesome-aeco/aeco-3d-viewer">aeco-3d-viewer</a></div>
+    </div>
+
+    <div class="viewer-container">
+        <!-- The GLB Viewer -->
+        <div id="glb-container"></div>
+
+        <!-- The Splat Viewer Container (for SPZ & PLY) -->
+        <div id="splat-container"></div>
+
+        <p id="empty-state" hidden>Open a .glb, .ply or .spz file, or load one with <code>?model=URL</code>.</p>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+
+</body>
+
+</html>
